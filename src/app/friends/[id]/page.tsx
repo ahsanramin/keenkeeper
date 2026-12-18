@@ -1,8 +1,8 @@
 "use client";
-import {use, useState} from "react"; import Link from "next/link"; import {notFound} from "next/navigation"; import friends from "@/data/friends.json"; import {statusStyle,useStore} from "@/lib/store";
+import {use, useState} from "react"; import Link from "next/link"; import {notFound} from "next/navigation"; import {statusStyle,useStore} from "@/lib/store";
 import {Mail,Clock3,Archive,Trash2,Phone,MessageSquare,Video,Pencil,ArrowLeft,CalendarDays,Target} from "lucide-react";
-export default function Detail({params}:{params:Promise<{id:string}>}){const {id}=use(params); const f=friends.find(x=>x.id===Number(id)); const {add}=useStore(); const [goal,setGoal]=useState(f?.goal??14); const [editing,setEditing]=useState(false);
-if(!f) notFound();
+export default function Detail({params}:{params:Promise<{id:string}>}){const {id}=use(params); const {add,friends,ready}=useStore(); const f=friends.find(x=>x.id===Number(id)); const [goal,setGoal]=useState(f?.goal??14); const [editing,setEditing]=useState(false);
+if(!f&&!ready) return <div className="flex flex-col items-center py-24 gap-4"><div className="loader"/><p className="font-bold text-emerald-800">Loading friend…</p></div>; if(!f) notFound();
 const actions=[{type:"Call" as const,Icon:Phone},{type:"Text" as const,Icon:MessageSquare},{type:"Video" as const,Icon:Video}];
 return <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10"><Link href="/" className="font-bold text-emerald-700 inline-flex gap-1 items-center"><ArrowLeft size={16}/>Back to friends</Link>
 <div className="grid lg:grid-cols-[380px_1fr] gap-6 mt-6 items-start">
