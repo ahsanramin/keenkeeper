@@ -1,0 +1,11 @@
+"use client";
+import {useState} from "react"; import {useStore} from "@/lib/store"; import {Phone,MessageSquare,Video,Search,ArrowUpDown} from "lucide-react";
+const icons={Call:Phone,Text:MessageSquare,Video:Video};
+export default function Timeline(){const {entries}=useStore(); const [filter,setFilter]=useState("All"); const [q,setQ]=useState(""); const [asc,setAsc]=useState(false);
+let list=entries.filter(e=>(filter==="All"||e.type===filter)&&(e.title.toLowerCase().includes(q.toLowerCase())||e.type.toLowerCase().includes(q.toLowerCase())));
+list=[...list].sort((a,b)=>asc?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+return <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12"><h1 className="text-4xl sm:text-5xl font-black text-emerald-950">Timeline</h1><p className="text-slate-500 mt-2">Your friendship check-in history.</p>
+<div className="flex flex-wrap gap-2 mt-8">{["All","Call","Text","Video"].map(f=><button key={f} onClick={()=>setFilter(f)} className={`px-4 py-2 rounded-full font-bold text-sm ${filter===f?"grad text-white":"bg-white border border-emerald-100"}`}>{f}</button>)}
+<button onClick={()=>setAsc(!asc)} className="px-4 py-2 rounded-full font-bold text-sm bg-white border border-emerald-100 flex gap-1 items-center"><ArrowUpDown size={15}/>{asc?"Oldest first":"Newest first"}</button></div>
+<label className="card flex items-center gap-2 px-4 py-3 mt-4"><Search size={18} className="text-emerald-600"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by friend name or type…" className="outline-none w-full font-medium bg-transparent"/></label>
+<div className="grid gap-3 mt-6">{list.length===0?<p className="card p-10 text-center font-bold text-slate-500">No entries found. Check in with a friend!</p>:list.map(e=>{const Icon=icons[e.type];return <div key={e.id} className="card p-5 flex items-center gap-4 hover:-translate-y-0.5 transition"><span className="grad text-white p-3 rounded-2xl"><Icon size={20}/></span><div className="flex-1"><p className="font-black">{e.title}</p><p className="text-sm text-slate-500">{e.type} interaction</p></div><time className="text-sm font-bold text-emerald-700">{new Date(e.date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</time></div>})}</div></div>}
