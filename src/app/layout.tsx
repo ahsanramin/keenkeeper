@@ -1,0 +1,5 @@
+import "./globals.css"; import Nav from "@/components/Nav"; import {Provider} from "@/lib/store"; import {HeartHandshake} from "lucide-react";
+export const metadata={title:"KeenKeeper — Keep Your Friendships Alive",description:"Track check-ins and keep friendships alive."};
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en"><body><Provider><Nav/><main className="min-h-[70vh]">{children}</main>
+<footer className="grad text-white mt-16"><div className="max-w-7xl mx-auto px-6 py-14 text-center"><div className="flex justify-center items-center gap-2 font-black text-2xl"><HeartHandshake/>KeenKeeper</div><p className="text-emerald-100 mt-3">Keep your friendships alive, one check-in at a time.</p><div className="flex justify-center gap-6 mt-6 text-sm font-semibold"><a href="/">Home</a><a href="/timeline">Timeline</a><a href="/stats">Stats</a></div><p className="text-emerald-200/70 text-xs mt-8">© 2026 KeenKeeper · Built with Next.js, TypeScript & Tailwind CSS</p></div></footer>
+</Provider></body></html>}
