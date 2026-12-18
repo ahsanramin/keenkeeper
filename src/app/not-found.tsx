@@ -1,0 +1,2 @@
+import Link from "next/link"; import {HeartCrack} from "lucide-react";
+export default function NotFound(){return <div className="text-center py-28 px-4"><HeartCrack size={64} className="mx-auto text-emerald-600"/><h1 className="text-6xl font-black mt-4">404</h1><p className="text-slate-500 mt-2 font-semibold">This page drifted away. Let&apos;s get back to your friends.</p><Link href="/" className="grad text-white font-bold px-6 py-3 rounded-full inline-block mt-7">Go Home</Link></div>}
